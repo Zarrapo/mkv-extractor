@@ -6,6 +6,7 @@
 - Extracción a la carpeta del archivo o a otra, con o sin sobrescritura.
 - Los archivos anteriores se conservan si la extracción falla.
 - Integración en el menú de aplicaciones y en el menú contextual de Dolphin.
+- «Acerca de» con `F1`: versión, ayuda, licencia y repositorio.
 - Probado en Fedora con KDE.
 - Licencia [MIT](LICENSE).
 

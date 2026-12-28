@@ -13,6 +13,7 @@ quieras a archivos separados. El MKV queda como estaba.
 | Sacarlo | **Extraer pistas seleccionadas…** | [Extraer](#extraer) |
 | Guardarlo en otra carpeta | Desmarca **Extraer en la misma carpeta** | [Dónde se guarda](#dónde-se-guarda) |
 | Saber qué ha pasado | **Ver registro...** | [Avisos y errores](#avisos-y-errores) |
+| Ver la versión o abrir esta ayuda | `F1` | [Acerca de](#acerca-de) |
 
 ## Abrir un archivo
 
@@ -90,6 +91,11 @@ e `.idx`: consérvalos juntos.
 | **No se pudo analizar el archivo MKV** | El archivo no es un MKV o está dañado |
 | **No se puede escribir en la carpeta de destino** | No tienes permiso, o el disco es de solo lectura: desmarca **Extraer en la misma carpeta** |
 | **No se pudo iniciar mkvmerge** o **mkvextract** | Falta MKVToolNix en el equipo |
+
+## Acerca de
+
+Pulsa `F1` para ver la versión instalada y los enlaces a esta ayuda, a la licencia y al
+proyecto. Se abren en el navegador. `Esc` cierra el cuadro.
 
 ## ¿Te ha gustado?
 

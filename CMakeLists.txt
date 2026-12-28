@@ -7,6 +7,24 @@ set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
+# Commit y fecha que muestra «Acerca de». Sin Git no se anotan
+set(commit "")
+set(fecha "")
+find_program(GIT git)
+if(GIT AND EXISTS "${CMAKE_SOURCE_DIR}/.git")
+    execute_process(COMMAND "${GIT}" -C "${CMAKE_SOURCE_DIR}" log -1 "--format=%h;%cs"
+                    OUTPUT_VARIABLE revision OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE fallo ERROR_QUIET)
+    if(NOT fallo)
+        list(GET revision 0 commit)
+        list(GET revision 1 fecha)
+    endif()
+    # Un commit nuevo vuelve a configurar al compilar
+    if(EXISTS "${CMAKE_SOURCE_DIR}/.git/logs/HEAD")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/.git/logs/HEAD")
+    endif()
+endif()
+add_compile_definitions(APP_VERSION="${PROJECT_VERSION}" APP_COMMIT="${commit}" APP_DATE="${fecha}")
+
 add_executable(mkv-extractor src/main.cpp)
 target_link_libraries(mkv-extractor PRIVATE Qt6::Widgets)
 

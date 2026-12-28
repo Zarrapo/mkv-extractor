@@ -26,6 +26,7 @@
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QSet>
+#include <QShortcut>
 #include <memory>
 #include <initializer_list>
 #include <cstdio>
@@ -171,6 +172,7 @@ public:
             const bool checked = item->checkState() == Qt::Checked;
             if (item->isSelected() != checked) item->setSelected(checked);
         });
+        connect(new QShortcut(Qt::Key_F1, this), &QShortcut::activated, this, &MainWindow::showAbout);
         if (!initialFile.isEmpty()) QTimer::singleShot(0, this, [this, initialFile] { loadFile(initialFile); });
     }
     ~MainWindow() override {
@@ -231,6 +233,39 @@ private:
         process->disconnect(this);
         process->deleteLater();
         setBusy(false);
+    }
+
+    void showAbout() {
+        const QString repository = "github.com/Zarrapo/mkv-extractor";
+        const auto link = [&repository](const QString &path, const QString &text) {
+            return QString("<a href=\"https://%1%2\">%3</a>").arg(repository, path, text);
+        };
+        QString version = QString("Versión %1").arg(APP_VERSION);
+        if (*APP_COMMIT) version += QString(" (%1)<br>%2").arg(APP_COMMIT, APP_DATE);
+        auto *dialog = new QDialog(this);
+        dialog->setObjectName("aboutDialog");
+        dialog->setWindowTitle("Acerca de MKV Extractor");
+        dialog->setAttribute(Qt::WA_DeleteOnClose);
+        dialog->setWindowFlags(Qt::Dialog | Qt::CustomizeWindowHint | Qt::WindowTitleHint | Qt::WindowCloseButtonHint);
+        auto *layout = new QVBoxLayout(dialog);
+        layout->setContentsMargins(36, 26, 36, 26);
+        layout->setSpacing(6);
+        const QList<QPair<QString, QString>> lines{
+            {"name", "MKV Extractor"},
+            {"version", version},
+            {"help", link("/blob/main/AYUDA.md", "Ayuda")},
+            {"license", link("/blob/main/LICENSE", "Licencia MIT")},
+            {"repository", link("", repository)}};
+        for (const auto &line : lines) {
+            auto *label = new QLabel(line.second);
+            label->setObjectName(line.first);
+            label->setAlignment(Qt::AlignCenter);
+            label->setOpenExternalLinks(true);
+            layout->addWidget(label);
+        }
+        // De tamaño fijo: así KWin no ofrece maximizar
+        layout->setSizeConstraint(QLayout::SetFixedSize);
+        dialog->open();
     }
 
     void showLog() {

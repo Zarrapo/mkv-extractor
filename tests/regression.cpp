@@ -160,6 +160,13 @@ int main(int argc, char **argv) {
     check(bytes(tagsOutput) == bytes(directTags), "etiquetas completas junto con capítulos y pista");
     MainWindow window;
     window.show();
+    window.showAbout();
+    auto *about = window.findChild<QDialog *>("aboutDialog");
+    check(about && about->isVisible(), "abrir Acerca de");
+    check(about->findChild<QLabel *>("version")->text().startsWith("Versión "), "versión en Acerca de");
+    check(about->findChild<QLabel *>("help")->text().contains("/blob/main/AYUDA.md"), "enlace a la ayuda");
+    about->reject();
+    QApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
     check(window.logButton->text() == "Ver registro..." && !window.logButton->isEnabled(),
           "registro desactivado antes de extraer");
     check(window.logButton->mapTo(&window, QPoint(0, 0)).x()
