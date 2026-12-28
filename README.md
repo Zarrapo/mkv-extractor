@@ -51,6 +51,7 @@ que se ejecutan sin bloquear la ventana.
 | `instalar.sh`, `datos/` | Compilación, instalación, entrada de menú y menú de Dolphin |
 | `recursos/iconos/` | Icono |
 | `tests/`, `.github/workflows/` | Pruebas, y su ejecución automática en GitHub |
+| `.forgejo/workflows/` | Instalación en los escritorios con ejecutor propio, desde Forgejo |
 
 ## Criterios de diseño
 

@@ -1,0 +1,19 @@
+# Instala en el escritorio Tuxedo, con ejecutor propio. MKV_EXTRACTOR_CLON, definida en el ejecutor,
+# es la copia del repositorio desde la que se instala. Hay un flujo igual por equipo.
+name: Instalar en Tuxedo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  instalar:
+    runs-on: escritorio-tuxedo
+    timeout-minutes: 10
+    steps:
+      - run: |
+          set -e
+          cd "$MKV_EXTRACTOR_CLON"
+          git fetch "${{ github.server_url }}/${{ github.repository }}.git" "${{ github.ref }}"
+          git merge --ff-only FETCH_HEAD
+          ./instalar.sh
+          echo "Instalado: $(git log -1 --format='%h %cs')"
