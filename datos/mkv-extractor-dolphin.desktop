@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Service
+MimeType=video/matroska;video/x-matroska;video/webm;
+Actions=extract;
+X-KDE-Priority=TopLevel
+
+[Desktop Action extract]
+Name=MKV Extractor
+Icon=mkv-extractor
+Exec=mkv-extractor %f

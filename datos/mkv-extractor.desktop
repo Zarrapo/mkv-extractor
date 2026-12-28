@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MKV Extractor
+Comment=Extraer pistas, capítulos y etiquetas de archivos Matroska
+Exec=mkv-extractor %f
+Icon=mkv-extractor
+Terminal=false
+Categories=AudioVideo;Video;
+MimeType=video/matroska;video/x-matroska;video/webm;

@@ -1,0 +1,17 @@
+name: Pruebas
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Dependencias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ qt6-base-dev mkvtoolnix ffmpeg
+      - run: cmake -B build -DMKV_EXTRACTOR_BUILD_TESTS=ON
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
