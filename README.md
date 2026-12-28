@@ -20,6 +20,7 @@ cd mkv-extractor
 ```
 
 Actualización y desinstalación: [INSTALACION.md](INSTALACION.md).
+Uso de la aplicación: [AYUDA.md](AYUDA.md).
 
 ## Funciones
 

@@ -21,6 +21,7 @@ Un cambio visible para el usuario no está terminado hasta revisar cada fila.
 | Documento | Apartados |
 | --- | --- |
 | `README.md` | Presentación, «Funciones», tabla de componentes e «Instalación» |
+| `AYUDA.md` | Tabla inicial y apartado correspondiente |
 | `CHANGELOG.md` | «Posterior a X.Y.Z» |
 | `INSTALACION.md` | Instalación, actualización y desinstalación |
 
